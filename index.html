@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Technical Debt Explorer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Screen: Landing / Username -->
+    <section id="screen-login" class="screen active">
+      <h1>Technical Debt Explorer</h1>
+      <p class="subtitle">Explore your understanding of technical debt in business applications.<br>Each question is unique — answer fully, even if topics overlap with previous answers.</p>
+      <div class="card">
+        <label for="username-input">Choose a username to begin</label>
+        <input type="text" id="username-input" placeholder="your-username" autocomplete="off" />
+        <button id="btn-check-user">Continue</button>
+        <p id="login-error" class="error hidden"></p>
+      </div>
+    </section>
+
+    <!-- Screen: New user — set password -->
+    <section id="screen-new-user" class="screen">
+      <h1>Welcome, <span id="display-new-username"></span></h1>
+      <div class="card">
+        <p>This username is new. Create a secret password to protect your session.</p>
+        <label for="new-password-input">Create a password</label>
+        <input type="password" id="new-password-input" placeholder="secret password" />
+        <button id="btn-create-user">Start Session</button>
+        <p id="new-user-error" class="error hidden"></p>
+      </div>
+    </section>
+
+    <!-- Screen: Returning user — verify password -->
+    <section id="screen-returning-user" class="screen">
+      <h1>Welcome back, <span id="display-returning-username"></span></h1>
+      <div class="card">
+        <p>Enter your password to continue your session.</p>
+        <label for="returning-password-input">Password</label>
+        <input type="password" id="returning-password-input" placeholder="your password" />
+        <button id="btn-verify-user">Enter</button>
+        <p id="returning-user-error" class="error hidden"></p>
+      </div>
+    </section>
+
+    <!-- Screen: Question -->
+    <section id="screen-question" class="screen">
+      <header class="question-header">
+        <span id="question-progress"></span>
+        <span id="session-user-display"></span>
+      </header>
+      <div class="card question-card">
+        <p class="question-label">Question <span id="q-number"></span></p>
+        <h2 id="question-text"></h2>
+        <p class="question-hint">Explore this question as fully as you can. Treat it as its own unique topic, even if it connects to something you've already answered.</p>
+        <textarea id="answer-input" placeholder="Your answer..."></textarea>
+        <div class="question-actions">
+          <button id="btn-submit-answer">Submit Answer</button>
+          <button id="btn-skip-question" class="secondary">Skip for now</button>
+        </div>
+        <p id="answer-error" class="error hidden"></p>
+      </div>
+    </section>
+
+    <!-- Screen: Session complete -->
+    <section id="screen-complete" class="screen">
+      <div class="card">
+        <h1>Session complete</h1>
+        <p>All questions have been answered or skipped for this session. Your answers are saved and visible on the public board.</p>
+        <button id="btn-export-csv">Export my answers to CSV</button>
+        <button id="btn-view-board" class="secondary">View Public Answer Board</button>
+      </div>
+    </section>
+
+    <!-- Screen: Public Answer Board -->
+    <section id="screen-board" class="screen">
+      <h1>Public Answer Board</h1>
+      <p class="subtitle">All submitted answers, organized by question. Usernames are not shown.</p>
+      <button id="btn-back-from-board" class="secondary back-btn">&#8592; Back</button>
+      <div id="board-content"></div>
+    </section>
+  </div>
+
+  <nav id="global-nav">
+    <button id="nav-board">Answer Board</button>
+    <button id="nav-export" class="hidden">Export CSV</button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
